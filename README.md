@@ -8,9 +8,10 @@ which one gets the screen. When none of them has anything to show, the display t
 - Priority or rotation when several plugins want the screen at once
 - Quiet hours, brightness, idle behaviour (off or Divoom clock)
 - Live preview of the display in the browser, also without a device
-- Two plugins to start with: [Spotify](https://github.com/Yezun-hikari/Spotify-Plugin)
-  (cover art, stays dark when you play on your phone or tablet) and
-  [Steam](https://github.com/Yezun-hikari/Steam-Plugin) (pixel art for the game you're playing)
+- Three plugins to start with: [Spotify](https://github.com/Yezun-hikari/Spotify-Plugin)
+  (cover art, stays dark when you play on your phone or tablet),
+  [Steam](https://github.com/Yezun-hikari/Steam-Plugin) (pixel art for the game you're playing) and
+  [AniWorld](https://github.com/Yezun-hikari/AniWorld-Plugin) (progress of the running AniWorld Downloader job)
 
 The web UI is in German.
 

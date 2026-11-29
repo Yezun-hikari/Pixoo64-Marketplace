@@ -1,6 +1,7 @@
 """A 3x5 pixel font. Anti-aliased TrueType text looks muddy on a 64x64 LED
 matrix; this font maps every glyph pixel to exactly one LED."""
 
+import unicodedata
 from typing import Tuple
 
 # Each glyph: 5 rows, each row 3 chars ('#' = on).
@@ -54,14 +55,44 @@ _GLYPHS = {
     "%": ["#.#", "..#", ".#.", "#..", "#.#"],
     "(": [".#.", "#..", "#..", "#..", ".#."],
     ")": [".#.", "..#", "..#", "..#", ".#."],
+    "&": [".#.", "#.#", ".#.", "#.#", ".##"],
+    "#": ["#.#", "###", "#.#", "###", "#.#"],
+    "=": ["...", "###", "...", "###", "..."],
+    "_": ["...", "...", "...", "...", "###"],
+    "*": ["#.#", ".#.", "#.#", "...", "..."],
+    ";": ["...", ".#.", "...", ".#.", "#.."],
+    "<": ["..#", ".#.", "#..", ".#.", "..#"],
+    ">": ["#..", ".#.", "..#", ".#.", "#.."],
+    "[": ["##.", "#..", "#..", "#..", "##."],
+    "]": [".##", "..#", "..#", "..#", ".##"],
+    "~": ["...", "..#", "###", "#..", "..."],
 }
 _UNKNOWN = ["###", "#.#", "#.#", "#.#", "###"]
 
 GLYPH_W, GLYPH_H, SPACING = 3, 5, 1
 
 
+_REPLACE = {
+    "ß": "SS", "Æ": "AE", "Œ": "OE", "Ø": "O", "Ð": "D", "Þ": "TH",
+    "„": "'", "“": "'", "”": "'", "‘": "'", "’": "'", "«": "'", "»": "'", '"': "'", "`": "'",
+    "–": "-", "—": "-", "…": "...", "×": "X", "·": ".", "•": ".",
+}
+
+
+def normalize(text: str) -> str:
+    """Upper-case and map accents/typography to glyphs the font has
+    ('Schöne Grüße – Teil 2' -> 'SCHONE GRUSSE - TEIL 2')."""
+    out = []
+    for ch in text.upper():
+        ch = _REPLACE.get(ch, ch)
+        if len(ch) == 1 and ch not in _GLYPHS:
+            ch = "".join(c for c in unicodedata.normalize("NFKD", ch) if not unicodedata.combining(c)) or ch
+        out.append(ch)
+    return "".join(out)
+
+
 def text_width(text: str) -> int:
-    return max(0, len(text) * (GLYPH_W + SPACING) - SPACING)
+    return max(0, len(normalize(text)) * (GLYPH_W + SPACING) - SPACING)
 
 
 def draw_text(img, text: str, xy: Tuple[int, int], color=(255, 255, 255)) -> None:
@@ -69,7 +100,7 @@ def draw_text(img, text: str, xy: Tuple[int, int], color=(255, 255, 255)) -> Non
     px = img.load()
     w, h = img.size
     x0, y0 = xy
-    for i, ch in enumerate(text.upper()):
+    for i, ch in enumerate(normalize(text)):
         glyph = _GLYPHS.get(ch, _UNKNOWN)
         gx = x0 + i * (GLYPH_W + SPACING)
         for row, line in enumerate(glyph):
@@ -84,7 +115,7 @@ def wrap(text: str, width: int = 64):
     """Greedy word wrap for the 3x5 font."""
     per_line = max(1, (width + SPACING) // (GLYPH_W + SPACING))
     lines, cur = [], ""
-    for word in text.split():
+    for word in normalize(text).split():
         while len(word) > per_line:
             if cur:
                 lines.append(cur)

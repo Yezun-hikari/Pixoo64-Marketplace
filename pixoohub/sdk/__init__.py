@@ -24,11 +24,11 @@ import tempfile
 import threading
 from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Union
 
-from .font import draw_text, text_width, wrap  # noqa: F401  (re-export)
+from .font import draw_text, normalize, text_width, wrap  # noqa: F401  (re-export)
 
 SIZE = 64
 
-__all__ = ["Plugin", "ActionResult", "Storage", "draw_text", "text_width", "wrap", "SIZE"]
+__all__ = ["Plugin", "ActionResult", "Storage", "draw_text", "normalize", "text_width", "wrap", "SIZE"]
 
 
 class ActionResult(dict):

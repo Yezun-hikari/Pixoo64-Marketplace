@@ -16,6 +16,7 @@ log = logging.getLogger(__name__)
 DEFAULT_REPOSITORIES = [
     "https://github.com/Yezun-hikari/Spotify-Plugin",
     "https://github.com/Yezun-hikari/Steam-Plugin",
+    "https://github.com/Yezun-hikari/AniWorld-Plugin",
 ]
 
 DEFAULTS: Dict[str, Any] = {
@@ -46,7 +47,7 @@ def _merge(defaults: dict, data: dict) -> dict:
 
 
 # Plugin ids changed in 2.0 (the old hub used the repository name).
-LEGACY_IDS = {"Spotify-Plugin": "spotify", "Steam-Plugin": "steam"}
+LEGACY_IDS = {"Spotify-Plugin": "spotify", "Steam-Plugin": "steam", "AniWorld-Plugin": "aniworld"}
 
 
 def import_legacy(state: "State", legacy_file: Path) -> bool:
