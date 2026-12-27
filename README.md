@@ -11,6 +11,7 @@ Runs small plugins and decides which one gets the screen. When none has anything
 [![Release](https://img.shields.io/github/v/tag/Yezun-hikari/Pixoo64-Marketplace?label=release&color=e2542a)](https://github.com/Yezun-hikari/Pixoo64-Marketplace/releases)
 [![Tests](https://github.com/Yezun-hikari/Pixoo64-Marketplace/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Yezun-hikari/Pixoo64-Marketplace/actions/workflows/tests.yml)
 [![Docker image](https://github.com/Yezun-hikari/Pixoo64-Marketplace/actions/workflows/docker-publish.yml/badge.svg?branch=main)](https://github.com/Yezun-hikari/Pixoo64-Marketplace/actions/workflows/docker-publish.yml)
+[![License](https://img.shields.io/github/license/Yezun-hikari/Pixoo64-Marketplace?label=license&color=e2542a)](LICENSE)
 
 [Plugins](#plugins) · [Installation](#installation) · [Usage](#usage) · [Write a plugin](docs/PLUGINS.md) · [Development](#development)
 
@@ -147,6 +148,8 @@ python tests/fake_pixoo.py --port 8090 --dump out/
 
 How the hub and plugins talk to each other is described in [Writing a plugin](docs/PLUGINS.md#how-it-works). Please report bugs and ideas as an [issue](https://github.com/Yezun-hikari/Pixoo64-Marketplace/issues).
 
----
+## License
 
-<sub>Pixoo Hub is not affiliated with Divoom, Spotify or Valve. The screenshot shows demo data.</sub>
+[MIT](LICENSE)
+
+Pixoo Hub is not affiliated with Divoom, Spotify or Valve. The screenshot shows demo data.
